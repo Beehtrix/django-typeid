@@ -29,3 +29,21 @@ Equivalently, you can call the script directly:
 Nothing is pushed automatically. Review the commit and tag, then `git push && git push --tags` when you're happy.
 
 Pushing the tag triggers the `Publish` workflow, which builds the package, creates a GitHub release, and uploads to PyPI.
+
+## PyPI trusted publishing
+
+Uploads authenticate with PyPI over OIDC ([trusted publishing](https://docs.pypi.org/trusted-publishers/)), so there is no API token stored in the repository's secrets.
+
+This has to be configured once on PyPI, under *Account settings → Publishing*, with:
+
+| Field | Value |
+| --- | --- |
+| PyPI Project Name | `django-typeid` |
+| Owner | `mik3y` |
+| Repository name | `django-typeid` |
+| Workflow name | `publish.yml` |
+| Environment name | *(unset)* |
+
+Before the project exists on PyPI, add this as a **pending publisher**; the first successful upload then creates the project. Afterwards it appears as an ordinary publisher on the project itself.
+
+The workflow filename is part of what PyPI matches on, so renaming `.github/workflows/publish.yml` means updating the publisher too.
