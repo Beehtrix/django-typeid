@@ -36,7 +36,7 @@ A Django model field implementing [TypeID](https://github.com/jetify-com/typeid)
 - [Related projects](#related-projects)
 - [Tips and tricks](#tips-and-tricks)
   - [Don't change the prefix](#dont-change-the-prefix)
-- [Releasing](#releasing)
+- [Maintainer notes](#maintainer-notes)
 - [Changelog](#changelog)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -273,31 +273,9 @@ Changing `prefix` after you have started using the field should be considered a 
 
 Although the stored UUIDs are never changed, any ids you previously handed out will no longer be accepted by the field, and clients that stored them will find they no longer resolve.
 
-## Releasing
+## Maintainer notes
 
-To cut a new release, run the `bump` tool:
-
-```
-make bump       # bumps the patch version (default)
-make bump minor # bumps the minor version
-make bump major # bumps the major version
-```
-
-Equivalently, you can call the script directly:
-
-```
-./scripts/bump.py [patch|minor|major]
-```
-
-`bump` will:
-
-1. Increment `version` in `pyproject.toml` (patch by default).
-2. Stamp the pending changelog section (`## Current version ...`) in `CHANGELOG.md` with the new version and today's date, and open a fresh pending section for the next release.
-3. Refresh `uv.lock`, which records the project's own version.
-4. Run `pre-commit` over the changed files (re-staging anything it reformats).
-5. Create a commit named `vX.Y.Z` and a matching git tag.
-
-Nothing is pushed automatically. Review the commit and tag, then `git push && git push --tags` when you're happy.
+Release instructions and other notes for maintainers live in [`docs/maintainer-notes.md`](docs/maintainer-notes.md).
 
 ## Changelog
 
