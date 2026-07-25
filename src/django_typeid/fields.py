@@ -269,8 +269,19 @@ class TypeIDField(models.UUIDField):
                 return
             nonlocal name
             val = getattr(instance, name)
-            if isinstance(val, uuid.UUID):
-                setattr(instance, name, self._to_string(val))
+            if val is None or (isinstance(val, str) and self.re.match(val)):
+                # Already `None`, or already in this field's string form.
+                return
+            # Anything else the instance still holds (the raw `uuid.UUID` default,
+            # or a raw UUID string assigned directly) is normalized here, so that
+            # reading the attribute back after a save always gives a TypeID.
+            try:
+                setattr(instance, name, self._to_string(self._to_uuid(val)))
+            except (MalformedTypeIDError, ValueError):
+                # The value was not written by this save (e.g. a field left out of
+                # `update_fields`), so it was never validated. Leave it as the
+                # caller set it rather than raising from a signal handler.
+                pass
 
         post_save.connect(typeid_post_save, sender=cls, weak=False)
 

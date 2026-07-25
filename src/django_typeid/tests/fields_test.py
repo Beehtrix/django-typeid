@@ -180,6 +180,14 @@ class TestFieldModel(TestCase):
         obj = models.TypeIDModel.objects.create(id=str(self.TEST_UUID))
         self.assertEqual(self.TEST_TYPEID, obj.id)
 
+    def test_save_normalizes_assigned_raw_values(self):
+        """Whatever form a value is assigned in, it reads back as a TypeID."""
+        obj = models.TypeIDModel.objects.create()
+        for assigned in (self.TEST_UUID, str(self.TEST_UUID), self.TEST_TYPEID):
+            obj.id = assigned
+            obj.save()
+            self.assertEqual(self.TEST_TYPEID, obj.id, msg=repr(assigned))
+
     def test_roundtrip_fetch_by_string(self):
         models.TypeIDModel.objects.create(id=self.TEST_UUID)
         retrieved = models.TypeIDModel.objects.filter(pk=self.TEST_TYPEID).first()
