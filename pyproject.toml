@@ -1,6 +1,6 @@
 [project]
 name = "django-typeid"
-version = "1.0.0"
+version = "0.9.0"
 description = "TypeID fields for Django models: type-prefixed, k-sortable UUIDv7 identifiers."
 readme = "README.md"
 authors = [{ name = "mike wakerly", email = "opensource@hoho.com" }]
