@@ -173,7 +173,7 @@ class TypeIDField(models.UUIDField):
         try:
             self._validate_string_internal(value)
         except MalformedTypeIDError as e:
-            raise ValidationError(str(e), code="invalid")
+            raise ValidationError(str(e), code="invalid") from e
 
     @cached_property
     def validators(self):
@@ -216,7 +216,7 @@ class TypeIDField(models.UUIDField):
             try:
                 return self._to_uuid(value)
             except (MalformedTypeIDError, ValueError) as e:
-                raise ProgrammingError(f"the value {repr(value)} is not valid: {e}")
+                raise ProgrammingError(f"the value {repr(value)} is not valid: {e}") from e
         return value
 
     def get_db_prep_value(self, value, connection, prepared=False):
@@ -226,7 +226,7 @@ class TypeIDField(models.UUIDField):
             try:
                 value = self._to_uuid(value)
             except (MalformedTypeIDError, ValueError) as e:
-                raise ProgrammingError(f"the value {repr(value)} is not valid: {e}")
+                raise ProgrammingError(f"the value {repr(value)} is not valid: {e}") from e
         if connection.features.has_native_uuid_field:
             return value
         return value.hex
@@ -242,11 +242,11 @@ class TypeIDField(models.UUIDField):
         if isinstance(value, str):
             try:
                 return self._to_string(uuid.UUID(value))
-            except (AttributeError, ValueError):
+            except (AttributeError, ValueError) as e:
                 raise ValidationError(
                     f"The value {repr(value)} is not valid for this field",
                     code="invalid",
-                )
+                ) from e
         raise ValidationError(
             f"The value {repr(value)} is not valid for this field",
             code="invalid",
@@ -295,7 +295,7 @@ class TypeIDField(models.UUIDField):
             except MalformedTypeIDError as e:
                 # e.g. a regex-matching string that decodes out of range; raise
                 # the same error type as the other write paths.
-                raise ProgrammingError(f"the value {repr(value)} is not valid: {e}")
+                raise ProgrammingError(f"the value {repr(value)} is not valid: {e}") from e
         return super().pre_save(model_instance, add)
 
     def formfield(self, **kwargs):

@@ -4,11 +4,12 @@ class TypeIDUrlConverter:
     This class should not be used directly. Rather, use the `get_url_converter()`
     helper below.
 
-    Reference: https://docs.djangoproject.com/en/5.2/topics/http/urls/#registering-custom-path-converters
+    Reference:
+    https://docs.djangoproject.com/en/5.2/topics/http/urls/#registering-custom-path-converters
     """
 
     def __new__(cls, regex, *args, **kwargs):
-        instance = super(TypeIDUrlConverter, cls).__new__(cls, *args, **kwargs)
+        instance = super().__new__(cls, *args, **kwargs)
         instance.regex = regex
         return instance
 
