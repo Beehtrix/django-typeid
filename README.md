@@ -2,6 +2,21 @@
 
 A Django model field implementing [TypeID](https://github.com/jetify-com/typeid): globally-unique, k-sortable, type-prefixed identifiers like `user_01h455vb4pex5vsknk084sn02q`, stored in a native `UUIDField` column.
 
+```py
+# models.py
+from django_typeid import TypeIDField
+
+class Invoice(models.Model):
+    id = TypeIDField(primary_key=True, prefix='invoice')
+```
+
+```py
+>>> Invoice.objects.create()
+<Invoice: Invoice object (invoice_01h455vb4pex5vsknk084sn02q)>
+>>> Invoice.objects.get(pk='invoice_01h455vb4pex5vsknk084sn02q')
+<Invoice: Invoice object (invoice_01h455vb4pex5vsknk084sn02q)>
+```
+
 **Status:** Stable. No warranty, see `LICENSE.txt`.
 
 [![PyPI version](https://badge.fury.io/py/django-typeid.svg)](https://badge.fury.io/py/django-typeid)
