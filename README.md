@@ -17,6 +17,10 @@ class Invoice(models.Model):
 <Invoice: Invoice object (invoice_01h455vb4pex5vsknk084sn02q)>
 ```
 
+You can swap `TypeIDField` in for an existing `UUIDField` without a data migration, since the underlying column is unchanged. Your code starts seeing TypeID strings where it saw `uuid.UUID` objects; see [Using an existing `UUIDField` column](#using-an-existing-uuidfield-column).
+
+> Are you stuck with numeric `AutoField` / `BigAutoField` primary keys and want the same shape of ids? See our sister library [django-spicy-id](https://github.com/mik3y/django-spicy-id).
+
 **Status:** Stable. No warranty, see `LICENSE.txt`.
 
 [![PyPI version](https://badge.fury.io/py/django-typeid.svg)](https://badge.fury.io/py/django-typeid)
@@ -157,6 +161,14 @@ class User(models.Model):
 ```
 
 Existing rows keep whatever UUIDs they already have. Those render as valid TypeIDs, since the suffix is just a base32 encoding of the 128-bit value; only newly generated ids will be UUIDv7 (and therefore k-sortable).
+
+The database is unaffected, but a few things do change on the Python side:
+
+- **Reads give you a string, not a `uuid.UUID`.** This is the change most likely to break existing code: `user.id` is now `'user_01h455vb4pex5vsknk084sn02q'`, so anything calling `.hex` or `.int` on it, or handing it to something that expects a UUID object, needs updating. (One wrinkle: a new, unsaved instance still holds the raw `uuid.UUID` default until it is saved.)
+- **Ids you have already handed out keep working.** The field accepts raw UUID strings and `uuid.UUID` objects for lookups, so `User.objects.get(pk='01890a5d-ac96-774b-bcce-b302099a8057')` still resolves. Existing URLs, bookmarks, and API clients do not break.
+- **New rows default to UUIDv7.** If you would rather keep generating UUIDv4, pass `default=uuid.uuid4` explicitly, at the cost of k-sortability.
+- **DRF responses change shape.** Call [`monkey_patch_drf()`](#django-rest-framework) so the field serializes as a string. Serialized output then carries TypeIDs where it used to carry bare UUIDs, which is a breaking change for your API consumers.
+- **Forms and the admin need no changes.** The field supplies its own form field, which accepts and normalizes the string format.
 
 ### Registering URLs
 
