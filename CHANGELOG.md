@@ -2,6 +2,9 @@
 
 ## Current version (in development)
 
+* Misc: Add homepage URLs to package metadata.
+* Misc: Update examples.
+
 ## v0.9.0 (2026-07-25)
 
 * First release. Provides `TypeIDField`, a [TypeID](https://github.com/jetify-com/typeid)-compatible Django model field (UUIDv7 in Crockford base32 with a lowercase snake_case prefix) backed by a `UUIDField` column, validated against the TypeID spec's official conformance vectors.

@@ -13,6 +13,11 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 
+[project.urls]
+Homepage = "https://github.com/mik3y/django-typeid"
+Repository = "https://github.com/mik3y/django-typeid"
+Changelog = "https://github.com/mik3y/django-typeid/blob/main/CHANGELOG.md"
+
 [dependency-groups]
 dev = [
     "pytest>=8.3.2,<9",
