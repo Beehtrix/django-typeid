@@ -2,6 +2,8 @@
 
 ## Current version (in development)
 
+## v0.9.1 (2026-08-05)
+
 * Misc: Add homepage URLs to package metadata.
 * Misc: Update examples.
 
